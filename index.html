@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=440, initial-scale=1.0">
+<title>Select Payment Method</title>
+<style>
+body{margin:0;background:#f2f4f8;font-family:Arial;display:flex;justify-content:center;}
+.app{width:440px;min-height:100vh;background:#f2f4f8;}
+
+.header{
+background:#1f3c88;
+color:white;
+padding:20px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.back{cursor:pointer;font-size:18px;}
+
+.section{padding:20px;}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.card:hover{background:#eef2ff;}
+
+.pay-btn{
+width:100%;
+padding:12px;
+background:#1f3c88;
+color:white;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<div class="header">
+<div class="back" onclick="history.back()">←</div>
+<h3>Select Payment Method</h3>
+</div>
+
+<div class="section">
+
+<div class="card" onclick="selectMethod('UPI')">
+<span>UPI</span><span>›</span>
+</div>
+
+<div class="card" onclick="selectMethod('Credit/Debit Card')">
+<span>Credit / Debit Card</span><span>›</span>
+</div>
+
+<div class="card" onclick="selectMethod('Net Banking')">
+<span>Net Banking</span><span>›</span>
+</div>
+
+<button class="pay-btn" onclick="proceed()">Proceed to Pay</button>
+
+</div>
+</div>
+
+<script>
+let selectedMethod = "";
+
+function selectMethod(method){
+selectedMethod = method;
+alert(method + " selected");
+}
+
+function proceed(){
+if(selectedMethod === ""){
+alert("Please select payment method");
+return;
+}
+localStorage.setItem("paymentMethod", selectedMethod);
+window.location.href="processing.html";
+}
+</script>
+
+</body>
+</html>
